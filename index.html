@@ -174,6 +174,20 @@ footer{padding:40px 24px 70px;text-align:center;color:var(--rose);opacity:.85;po
 #fwx{background:#0b0504;text-align:center}
 #wc{display:block;width:100%;height:min(66svh,520px);margin-top:1rem;border-radius:26px;border:1px solid rgba(248,215,223,.3);background:#170b08;touch-action:none}
 #fvm{min-height:3em;margin-top:1rem;font-size:1.3rem;color:var(--rose)}
+#fwd{width:min(100%,15rem);border-radius:99px;border:1.5px solid var(--rose);background:rgba(255,241,244,.06);color:var(--petal);padding:.7rem 1.1rem;font:inherit;text-align:center}
+#pno{text-align:center}
+#pnc{display:block;width:100%;height:420px;border-radius:22px;border:1px solid rgba(248,215,223,.3);background:#170b08;touch-action:none}
+#pnm{min-height:2.6em;margin:.7rem 0;font-size:1.25rem;color:var(--blush)}
+#snk,#whl,#kal,#b8s{text-align:center}
+#snc,#klc{display:block;width:100%;border-radius:20px;border:1px solid rgba(248,215,223,.3);background:#170b08;touch-action:none}
+#snc{aspect-ratio:1}#klc{height:380px}
+#snm,#whm,#b8m{min-height:2.4em;margin:.7rem 0;font-size:1.25rem;color:var(--blush)}
+#whc{display:block;width:min(100%,320px);aspect-ratio:1;margin:0 auto}
+.wp{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:2rem;color:var(--blush);z-index:2}
+.b8{width:200px;height:200px;border-radius:50%;margin:1.2rem auto;display:grid;place-items:center;padding:2rem;font:700 1.05rem/1.5 'Aref Ruqaa',serif;color:var(--blush);background:radial-gradient(circle at 35% 30%,#6b3a4f,#120807 70%);box-shadow:0 0 40px rgba(201,79,115,.35)}
+.b8.s{animation:shk .6s}
+@keyframes shk{20%{transform:translate(-8px,4px) rotate(-6deg)}40%{transform:translate(8px,-4px) rotate(6deg)}60%{transform:translate(-6px,4px)}80%{transform:translate(6px,-2px)}}
+@media(prefers-reduced-motion:reduce){.b8.s{animation:none}}
 </style>
 </head>
 <body>
@@ -302,6 +316,20 @@ footer{padding:40px 24px 70px;text-align:center;color:var(--rose);opacity:.85;po
     <div id="scl"></div>
   </div></section>
 
+  <section id="pno" data-pg="play"><div class="in" style="max-width:26rem">
+    <h3 class="d">نغمات</h3>
+    <p>المسي المربعات الوردية بالترتيب. كل وحدة تعزف نغمة من لحن، وإذا فاتتك وحدة تخسرين.</p>
+    <div id="pnm" class="d">0 / 32</div>
+    <div style="position:relative"><canvas id="pnc" aria-label="لعبة النغمات"></canvas><button id="pnb" class="pill" type="button" style="position:absolute;inset:0;margin:auto;width:max-content;height:max-content">ابدئي</button></div>
+  </div></section>
+
+  <section id="snk" data-pg="play"><div class="in" style="max-width:26rem">
+    <h3 class="d">ثعبان القلوب</h3>
+    <p>اسحبي بإصبعك لتغيير الاتجاه، وكلي 15 قلب بدون ما تصدمين.</p>
+    <div id="snm" class="d">0 / 15</div>
+    <div style="position:relative;width:min(100%,320px);margin:auto"><canvas id="snc" width="300" height="300" aria-label="لعبة الثعبان"></canvas><button id="snb" class="pill" type="button" style="position:absolute;inset:0;margin:auto;width:max-content;height:max-content">ابدئي</button></div>
+  </div></section>
+
   <section id="ask" data-pg="play"><div class="in">
     <h3 class="d">سؤال واحد بس</h3>
     <p class="d" style="font-size:2rem;color:var(--blush)">تحبيني؟</p>
@@ -333,10 +361,31 @@ footer{padding:40px 24px 70px;text-align:center;color:var(--rose);opacity:.85;po
 
   <section id="fwx" data-pg="magic"><div class="in" style="max-width:34rem">
     <h3 class="d">سماء الألعاب النارية</h3>
-    <p>المسي السما وتنطلق الألعاب. وجربي الكلمة السحرية… وشوفي وش يكتب الفلك.</p>
+    <p>المسي السما وتنطلق الألعاب. واكتبي الكلمة السحرية وشوفي وش يكتب الفلك. تلميح: أحلى كلمة أقولها لك.</p>
     <canvas id="wc" aria-label="سماء الألعاب النارية"></canvas>
-    <div class="bt"><button id="fsh" class="pill" type="button">ابدئي العرض</button><button id="fvc" class="pill gh" type="button">🎤 قولي: أحبك</button></div>
+    <div class="bt"><button id="fsh" class="pill" type="button">ابدئي العرض</button><input id="fwd" type="text" autocomplete="off" aria-label="الكلمة السحرية" placeholder="الكلمة السحرية…"><button id="fgo" class="pill gh" type="button">افتحي السحر</button></div>
     <div id="fvm" class="d"></div>
+  </div></section>
+
+  <section id="kal" data-pg="magic"><div class="in" style="max-width:34rem">
+    <h3 class="d">لوحة النور</h3>
+    <p>ارسمي بإصبعك، والنور يتكرر حواليك مثل زهرة.</p>
+    <canvas id="klc" aria-label="لوحة رسم"></canvas>
+    <button id="klx" class="pill gh" type="button">امسحي</button>
+  </div></section>
+
+  <section id="whl" data-pg="gifts"><div class="in">
+    <h3 class="d">عجلة الحظ</h3>
+    <p>دوّريها، واللي تطلع عليه أنا مدين لك فيه.</p>
+    <div style="position:relative;width:min(100%,320px);margin:1.4rem auto 0"><div class="wp">▼</div><canvas id="whc" aria-label="عجلة الحظ"></canvas></div>
+    <button id="whb" class="pill" type="button">دوّري</button>
+    <div id="whm" class="d"></div>
+  </div></section>
+
+  <section id="b8s" data-pg="you"><div class="in">
+    <h3 class="d">كرة الأجوبة</h3>
+    <p>فكري بسؤال، واضغطي على الكرة.</p>
+    <div id="b8" class="b8 d" role="button" tabindex="0" aria-label="كرة الأجوبة">✦</div>
   </div></section>
 
   <section id="shp" data-pg="shop"><div class="in">
@@ -599,12 +648,57 @@ requestAnimationFrame(wL);
 wc.addEventListener('pointerdown',e=>{const r=wc.getBoundingClientRect();try{ac2&&ac2.resume()}catch(_){}wF(e.clientX-r.left,Math.random()<.5?'h':'r',e.clientY-r.top)});
 function wFin(){wF(wW/2,'h',wH*.72);setTimeout(()=>wF(wW*.25,'r',wH*.3),500);setTimeout(()=>wF(wW*.75,'r',wH*.3),800);setTimeout(()=>wF(wW/2,'n',wH*.4),1500);setTimeout(()=>wF(wW/2,'h',wH*.75),5200)}
 $('fsh').onclick=()=>{try{ac2&&ac2.resume()}catch(_){}for(let i=0;i<8;i++)setTimeout(()=>wF(wW*(.1+Math.random()*.8),['r','h'][i%2]),i*600);setTimeout(wFin,5000)};
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR)$('fvc').classList.add('hid');else $('fvc').onclick=()=>{try{ac2=ac2||new(window.AudioContext||window.webkitAudioContext)();ac2.resume()}catch(_){}
-  const r=new SR(),was=au.paused,m=$('fvm');r.lang='ar-SA';r.interimResults=true;au.pause();m.textContent='أسمعك… قولي: أحبك';let ok=0;
-  r.onresult=e=>{const t=[...e.results].map(x=>x[0].transcript).join(' ').replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا');if(!ok&&t.includes('احب')){ok=1;r.stop();m.textContent='سمعتها… وقلبي سمعها قبل أذني 🤎';wFin()}};
-  r.onerror=()=>{ok=1;m.textContent='ما قدرت أسمعك. اضغطي الشاشة بدلها.'};
-  r.onend=()=>{if(!was)au.play().catch(()=>{});if(!ok)m.textContent='ما سمعتك… جربي ثاني.'};r.start()};
+$('fgo').onclick=()=>{try{ac2=ac2||new(window.AudioContext||window.webkitAudioContext)();ac2.resume()}catch(_){}const t=$('fwd').value.replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا'),m=$('fvm');
+  if(t.includes('احب')){m.textContent='صح عليك… وقلبي قالها قبلك 🤎';wFin()}else m.textContent='مو هي. تلميح: أحلى كلمة أقولها لك 🤍'};
+$('fwd').onkeydown=e=>{if(e.key==='Enter')$('fgo').click()};
+// piano tiles
+const NF=[523.25,587.33,659.25,783.99,880,1046.5],NM=[2,3,4,3,2,1,0,1,2,3,2,1,0,0,1,2,3,4,5,4,3,2,3,1,0,1,2,1,0,0,2,0],nc=$('pnc'),nx=nc.getContext('2d');let nW,nH,nrh,NR,ncur,noff,nR=0,nf,nt0;
+function nPn(f){try{ac2=ac2||new(window.AudioContext||window.webkitAudioContext)();ac2.resume();const o=ac2.createOscillator(),g=ac2.createGain(),t=ac2.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g);g.connect(ac2.destination);o.start();o.stop(t+.7)}catch(e){}}
+function nS(){nW=nc.width=nc.clientWidth;nH=nc.height=nc.clientHeight;nrh=nH/4.5;NR=Array.from({length:40},()=>Math.floor(Math.random()*4));ncur=0;noff=-nrh*3;nR=1;$('pnb').classList.add('hid');$('pnm').textContent='0 / 32';nt0=performance.now();cancelAnimationFrame(nf);nf=requestAnimationFrame(nL)}
+function nEnd(w){nR=0;$('pnm').textContent=w?'عزفتيها كاملة. هذا اللحن اللي أسمعه براسي كل ما أفكر فيك 🤎':'فاتتك وحدة… جربي ثاني ('+ncur+' / 32)';$('pnb').textContent='العبي مرة ثانية';$('pnb').classList.remove('hid');if(w)burst(innerWidth/2,innerHeight/2,16)}
+function nL(t){if(!nR)return;nf=requestAnimationFrame(nL);const dt=Math.min(.033,(t-nt0)/1000);nt0=t;noff+=Math.min(420,140+ncur*7)*dt;
+  nx.fillStyle='#170b08';nx.fillRect(0,0,nW,nH);const cw=nW/4;nx.strokeStyle='rgba(248,215,223,.12)';for(let i=1;i<4;i++){nx.beginPath();nx.moveTo(cw*i,0);nx.lineTo(cw*i,nH);nx.stroke()}
+  for(let i=Math.max(0,ncur-1);i<ncur+7;i++){const y=nH-(i+1)*nrh+noff;if(y>nH||y+nrh<0)continue;nx.fillStyle=i<ncur?'rgba(248,215,223,.22)':'#E58AA2';nx.beginPath();nx.roundRect(NR[i]*cw+3,y+3,cw-6,nrh-6,12);nx.fill()}
+  if(nH-(ncur+1)*nrh+noff>=nH)nEnd(0)}
+nc.addEventListener('pointerdown',e=>{if(!nR)return;const r=nc.getBoundingClientRect(),c=Math.floor((e.clientX-r.left)/(r.width/4));
+  if(c===NR[ncur]){nPn(NF[NM[ncur]]);ncur++;$('pnm').textContent=ncur+' / 32';navigator.vibrate&&navigator.vibrate(8);if(ncur>=32)nEnd(1)}else nEnd(0)});
+$('pnb').onclick=nS;
+// snake
+const snc=$('snc'),snx=snc.getContext('2d'),GN=15;let snB,snD,snDn,snFd,snG,snInt,snOn=0,snP=null;
+const snF=()=>{do snFd=[Math.floor(Math.random()*GN),Math.floor(Math.random()*GN)];while(snB.some(p=>p[0]===snFd[0]&&p[1]===snFd[1]))};
+function snDr(){snx.fillStyle='#170b08';snx.fillRect(0,0,300,300);snB.forEach((p,i)=>{snx.fillStyle=i?'#C94F73':'#F8D7DF';snx.beginPath();snx.roundRect(p[0]*20+1,p[1]*20+1,18,18,6);snx.fill()});snx.font='17px serif';snx.textAlign='center';snx.textBaseline='middle';snx.fillText('💗',snFd[0]*20+10,snFd[1]*20+11)}
+function snEnd(w){clearInterval(snInt);snOn=0;$('snm').textContent=w?'كليتهم كلهم! وأنا أكلت قلبي من حبك 🤎':'صدمتي! ('+snG+' / 15) جربي ثاني';$('snb').textContent='العبي مرة ثانية';$('snb').classList.remove('hid');if(w)burst(innerWidth/2,innerHeight/2,16)}
+function snT(){snD=snDn;const h=[snB[0][0]+snD[0],snB[0][1]+snD[1]];if(h[0]<0||h[1]<0||h[0]>=GN||h[1]>=GN||snB.some(p=>p[0]===h[0]&&p[1]===h[1]))return snEnd(0);snB.unshift(h);
+  if(h[0]===snFd[0]&&h[1]===snFd[1]){snG++;$('snm').textContent=snG+' / 15';navigator.vibrate&&navigator.vibrate(10);if(snG>=15){snDr();return snEnd(1)}snF()}else snB.pop();snDr()}
+function snS(){snB=[[7,7],[6,7],[5,7]];snD=snDn=[1,0];snF();snG=0;snOn=1;$('snm').textContent='0 / 15';$('snb').classList.add('hid');clearInterval(snInt);snInt=setInterval(snT,150);snDr()}
+const snDir=d=>{if(snOn&&(d[0]!==-snD[0]||d[1]!==-snD[1]))snDn=d};
+snc.addEventListener('pointerdown',e=>{snP=[e.clientX,e.clientY]});
+snc.addEventListener('pointermove',e=>{if(!snP)return;const dx=e.clientX-snP[0],dy=e.clientY-snP[1];if(Math.max(Math.abs(dx),Math.abs(dy))>22){snDir(Math.abs(dx)>Math.abs(dy)?[Math.sign(dx),0]:[0,Math.sign(dy)]);snP=[e.clientX,e.clientY]}});
+['pointerup','pointercancel'].forEach(k=>snc.addEventListener(k,()=>snP=null));
+document.addEventListener('keydown',e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m&&snOn){e.preventDefault();snDir(m)}});
+$('snb').onclick=snS;
+// neon kaleidoscope
+const klc=$('klc'),klx=klc.getContext('2d');let klp=null,klh=0;
+function klD(e){if(klc.width!==klc.clientWidth){klc.width=klc.clientWidth;klc.height=klc.clientHeight}const r=klc.getBoundingClientRect(),x=e.clientX-r.left-klc.width/2,y=e.clientY-r.top-klc.height/2;
+  if(klp){klh+=2;klx.strokeStyle='hsl('+(320+Math.sin(klh/40)*40)+',95%,72%)';klx.shadowColor=klx.strokeStyle;klx.shadowBlur=12;klx.lineWidth=2.5;klx.lineCap='round';klx.save();klx.translate(klc.width/2,klc.height/2);
+    for(let i=0;i<8;i++){klx.rotate(.7854);for(const m of[1,-1]){klx.save();klx.scale(m,1);klx.beginPath();klx.moveTo(klp[0],klp[1]);klx.lineTo(x,y);klx.stroke();klx.restore()}}klx.restore()}klp=[x,y]}
+klc.addEventListener('pointerdown',e=>{klc.setPointerCapture(e.pointerId);klp=null;klD(e)});klc.addEventListener('pointermove',e=>{if(e.buttons)klD(e)});klc.addEventListener('pointerup',()=>klp=null);
+setInterval(()=>{if(klc.offsetParent&&klc.width){klx.save();klx.shadowBlur=0;klx.fillStyle='rgba(23,11,8,.05)';klx.fillRect(0,0,klc.width,klc.height);klx.restore()}},60);
+$('klx').onclick=()=>klx.clearRect(0,0,klc.width,klc.height);
+// wheel
+const WH=['عناق','عشاء','هدية','اعتذار مجاني','فيلم','مكالمة','شكولاتة','قبلة'],whc=$('whc'),whx=whc.getContext('2d');let whr=0,whs=0;
+function whD(){const w=whc.width=whc.height=whc.clientWidth,c=w/2,sg=6.283/8;if(!w)return;whx.clearRect(0,0,w,w);
+  WH.forEach((t,i)=>{whx.beginPath();whx.moveTo(c,c);whx.arc(c,c,c-6,whr+i*sg,whr+(i+1)*sg);whx.fillStyle=i%2?'#4A2E23':'#C94F73';whx.fill();whx.save();whx.translate(c,c);whx.rotate(whr+(i+.5)*sg);whx.fillStyle='#FFF1F4';whx.font='700 '+w/17+"px 'Aref Ruqaa',serif";whx.textAlign='right';whx.fillText(t,c-24,6);whx.restore()});
+  whx.beginPath();whx.arc(c,c,18,0,6.283);whx.fillStyle='#F8D7DF';whx.fill()}
+new IntersectionObserver(e=>e[0].isIntersecting&&whD()).observe(whc);
+$('whb').onclick=()=>{if(whs)return;whs=1;whD();const st=whr,tot=6.283*(5+Math.random()*3),t0=performance.now();$('whm').textContent='';
+  const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/4200));whr=st+tot*(1-Math.pow(1-k,3));whD();if(k<1)requestAnimationFrame(f);else{whs=0;const a=((-1.5708-whr)%6.283+6.283)%6.283;$('whm').textContent='طلع لك: '+WH[Math.floor(a/(6.283/8))]+'! أنا مدين لك فيه 🤎';burst(innerWidth/2,innerHeight/2,14)}};requestAnimationFrame(f)};
+// 8 ball
+const B8=['أكيد، وأنا أقول إيه مليون مرة','الكرة تقول: اسألي محمد، هو يعرف','بدون شك، أنتِ دايم على حق','لا… بس لأنك أحلى من السؤال','نعم، وبس لأنك أنتِ','الكرة نعسانة، بس قلبي يقول نعم','مستحيل أقول لك لا','الجواب عندي، بس أبيك تسألين وجهاً لوجه'];let b8l=-1;
+const b8=$('b8'),b8g=()=>{b8.classList.remove('s');void b8.offsetWidth;b8.classList.add('s');let i;do i=Math.floor(Math.random()*B8.length);while(i===b8l);b8l=i;b8.textContent='…';setTimeout(()=>{b8.textContent=B8[i]},600)};
+b8.onclick=b8g;b8.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b8g()}};
+// secret
+let ee=0;document.querySelector('#nv>b').onclick=()=>{if(++ee<7)return;ee=0;const d=document.createElement('div');d.textContent='اكتشفتي السر 🤎 كل يوم أحبك أكثر من اللي قبله';d.style.cssText="position:fixed;inset:0;z-index:99;display:grid;place-items:center;text-align:center;padding:2rem;font:700 1.8rem 'Aref Ruqaa',serif;color:#F8D7DF;background:rgba(11,5,4,.88)";d.onclick=()=>d.remove();document.body.appendChild(d);for(let i=0;i<6;i++)setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight,10),i*250);setTimeout(()=>d.remove(),6000)};
 })();
 </script>
 </body>
