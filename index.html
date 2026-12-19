@@ -190,7 +190,14 @@ footer{padding:40px 24px 70px;text-align:center;color:var(--rose);opacity:.85;po
 .pill:disabled{opacity:.55}
 #vrM,#phM,#missN{min-height:3em;margin-top:.8rem;color:var(--rose);font-size:1.25rem}
 #phV{display:block;max-width:100%;max-height:280px;margin:1rem auto 0;border-radius:20px;border:1px solid rgba(248,215,223,.3)}
-#phC{width:100%;margin-top:1rem;border-radius:99px;border:1.5px solid var(--rose);background:rgba(255,241,244,.06);color:var(--petal);padding:.8rem 1.2rem;font:inherit}
+#phC,#wlI{width:100%;margin-top:1rem;border-radius:99px;border:1.5px solid var(--rose);background:rgba(255,241,244,.06);color:var(--petal);padding:.8rem 1.2rem;font:inherit}
+#wish{text-align:center;background:linear-gradient(180deg,var(--cocoa),var(--mocha))}
+#wlL{list-style:none;padding:0;margin:1.2rem 0 0;text-align:start}
+#wlL li{display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;margin-top:.6rem;border-radius:18px;border:1px solid rgba(248,215,223,.22);background:rgba(255,241,244,.05)}
+#wlL li span{flex:1}
+#wlL li button{border:0;background:none;color:var(--rose);font-size:1.1rem;padding:.2rem .5rem}
+#wlM{min-height:3em;margin-top:.8rem;color:var(--rose);font-size:1.25rem}
+.mo button.on{background:var(--rose);color:var(--cocoa)}
 </style>
 </head>
 <body>
@@ -220,12 +227,12 @@ footer{padding:40px 24px 70px;text-align:center;color:var(--rose);opacity:.85;po
   </header>
 
   <section id="cats" data-pg="home"><div class="in"><div class="cg">
-    <button class="ct" data-go="play" type="button"><span>🎮</span>ألعاب</button>
-    <button class="ct" data-go="gifts" type="button"><span>🎁</span>هدايا</button>
     <button class="ct" data-go="us" type="button"><span>✨</span>ذكرياتنا</button>
+    <button class="ct" data-go="gifts" type="button"><span>🎁</span>هدايا</button>
     <button class="ct" data-go="movie" type="button"><span>🎬</span>سينما</button>
+    <button class="ct" data-go="play" type="button"><span>🎮</span>ألعاب</button>
     <button class="ct" data-go="magic" type="button"><span>🎆</span>سحر</button>
-    <button class="ct" data-go="you" type="button"><span>💌</span>لك</button>
+    <button class="ct" data-go="you" type="button"><span>💌</span>كلميني</button>
     <button class="ct" data-go="shop" type="button"><span>🛍</span>المتجر</button>
   </div></div></section>
 
@@ -257,7 +264,7 @@ footer{padding:40px 24px 70px;text-align:center;color:var(--rose);opacity:.85;po
     <div id="days" class="d">0</div>
     <div>يوم، والعالم صار أحلى فيها</div>
     <div id="secs">0</div>
-    <p>ثانية مرّت من 8 أغسطس 2007، وكل وحدة منها كانت تمهّد لك.</p>
+    <p>ثانية مرّت من 8 أغسطس 2007، وكل وحدة منها كانت تمهّد لوصولك.</p>
   </div></section>
 
   <section id="prom" data-pg="gifts"><div class="in">
@@ -293,7 +300,7 @@ footer{padding:40px 24px 70px;text-align:center;color:var(--rose);opacity:.85;po
 
   <section id="fls" data-pg="play"><div class="in">
     <h3 class="d">قلب في المدينة</h3>
-    <p>المسي الشاشة عشان القلب يطير، ومرّريه بين المباني 10 مرات.</p>
+    <p>المسي الشاشة عشان القلب يطير، ومرّريه بين المباني لين توصلين 10 مرات.</p>
     <p id="gsc" class="d" style="font-size:1.6rem;color:var(--rose)">0 / 10</p>
     <div style="position:relative"><canvas id="fly"></canvas><button id="gb" class="pill" type="button" style="position:absolute;inset:0;margin:auto;width:max-content;height:max-content">ابدئي</button></div>
     <div id="gm" class="d"></div>
@@ -308,7 +315,7 @@ footer{padding:40px 24px 70px;text-align:center;color:var(--rose);opacity:.85;po
 
   <section id="mem" data-pg="play"><div class="in">
     <h3 class="d">لعبة الذاكرة</h3>
-    <p>اقلبي البطاقات ولاقي كل زوج.</p>
+    <p>اقلبي البطاقات ودوري على الأزواج المتشابهة.</p>
     <div id="mgr"></div><div id="mmm" class="d"></div>
     <button id="mre" class="pill gh" type="button">ابدئي من جديد</button>
   </div></section>
@@ -332,8 +339,6 @@ footer{padding:40px 24px 70px;text-align:center;color:var(--rose);opacity:.85;po
     <p>فيه مهمة ما تنتهي إلا بإصابة هدف واحد بس. جاهزة؟</p>
     <button id="mo" class="pill" type="button">افتحي الملف</button>
   </div></section>
-
-  <footer class="d">كُتبت بكل حب، من محمد لعذاري 🤎</footer>
   <section id="mood" data-pg="you"><div class="in">
     <h3 class="d">كيف حالك اليوم؟</h3>
     <p>اختاري شعورك، وأنا أرد عليك.</p>
@@ -375,9 +380,19 @@ footer{padding:40px 24px 70px;text-align:center;color:var(--rose);opacity:.85;po
     <div id="phM" class="d"></div>
   </div></section>
 
+  <section id="wish" data-pg="you"><div class="in">
+    <h3 class="d">قائمة أمنياتك</h3>
+    <p>أي شي تتمنينه، صغير أو كبير. اكتبيه وبوصلني، وأنا أتصرف 🤎</p>
+    <div class="mo" id="wlC"></div>
+    <input id="wlI" type="text" maxlength="120" placeholder="وش تتمنين؟" aria-label="أمنيتك">
+    <button id="wlA" class="pill" type="button">أضيفي للقائمة</button>
+    <ul id="wlL"></ul>
+    <div id="wlM" class="d"></div>
+  </div></section>
+
   <section id="fwx" data-pg="magic"><div class="in" style="max-width:34rem">
     <h3 class="d">سماء الألعاب النارية</h3>
-    <p>المسي السما وتنطلق الألعاب. وجربي الكلمة السحرية… وشوفي وش يكتب الفلك.</p>
+    <p>المسي السما وتنطلق الألعاب. وجربي الكلمة السحرية… وشوفي وش تكتب السما.</p>
     <canvas id="wc" aria-label="سماء الألعاب النارية"></canvas>
     <div class="bt"><button id="fsh" class="pill" type="button">ابدئي العرض</button><button id="fvc" class="pill gh" type="button">🎤 قولي: أحبك</button></div>
     <div id="fvm" class="d"></div>
@@ -391,6 +406,7 @@ footer{padding:40px 24px 70px;text-align:center;color:var(--rose);opacity:.85;po
     <div id="cm" class="d"></div>
   </div></section>
 
+  <footer class="d">كُتبت بكل حب، من محمد لعذاري 🤎</footer>
 </main>
 
 <div id="fm" class="hid" role="dialog" aria-modal="true" aria-label="الفيلم"><canvas id="fc"></canvas><div id="fs" aria-live="polite"></div><div id="fpg"><i id="fp"></i></div><button id="fk" type="button">تخطّي ›</button><div id="fe" class="hid"></div></div>
@@ -425,7 +441,7 @@ au.addEventListener('play',()=>{pb.textContent='❚❚';pb.setAttribute('aria-la
 au.addEventListener('pause',()=>{pb.textContent='▶';pb.setAttribute('aria-label','تشغيل')});
 au.addEventListener('timeupdate',()=>{$('pf').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'});
 // reasons
-const R=['لأنك تخلين التفاصيل الصغيرة تبان كبيرة.','لأن صوتك أول شي أبي أسمعه وآخر شي.','لأنك تفهمين سكوتي قبل كلامي.','لأن وجودك يهدّي كل شي زحمة فيني.','لأنك أنتِ حتى في أسوأ أيامك.','لأن ضحكتك لها مفعول عندي أقوى من أي دواء.','لأنك اخترتيني وأنا أختارك كل يوم.','لأنك بيتي حتى لو كنت بعيد.'];
+const R=['لأنك تخلين التفاصيل الصغيرة تبان كبيرة.','لأن صوتك أول شي أبي أسمعه وآخر شي.','لأنك تفهمين سكوتي قبل كلامي.','لأن وجودك يهدّي كل شي زحمة فيني.','لأنك أنتِ حتى في أسوأ أيامك.','لأن ضحكتك لها مفعول عندي أقوى من أي دواء.','لأنك اخترتيني وأنا أختارك كل يوم.','لأنك بيتي حتى لو كنا بعيدين.'];
 let ri=-1;const rs=$('rs');
 function nextR(){let i;do{i=Math.floor(Math.random()*R.length)}while(i===ri);ri=i;rs.classList.remove('sw');void rs.offsetWidth;rs.classList.add('sw');rs.textContent=R[i]}
 $('rn').onclick=e=>{nextR();burst(e.clientX,e.clientY,4)};nextR();
@@ -434,7 +450,7 @@ const B=new Date(2007,7,8);
 function tick(){const ms=Date.now()-B;$('days').textContent=Math.floor(ms/864e5).toLocaleString('en');$('secs').textContent=Math.floor(ms/1000).toLocaleString('en')}
 tick();setInterval(tick,1000);
 // stars
-const SM=['هذي أول نجمة: يوم شفتك.','والثانية: يوم ضحكتي أول مرة قدامي.','الثالثة: كل مرة تقولين اسمي.','الرابعة: سكوتك اللي يقول كل شي.','الخامسة: حتى عنادك أحبه.','السادسة: إنك دايم معي حتى لو بعيدة.','والسابعة قفلت القلب: كل هذا أنتِ يا عذاري.'];
+const SM=['هذي أول نجمة: يوم شفتك.','والثانية: أول مرة سمعت ضحكتك.','الثالثة: كل مرة تقولين اسمي.','الرابعة: سكوتك اللي يقول كل شي.','الخامسة: حتى عنادك أحبه.','السادسة: إنك دايم معي حتى لو بعيدة.','والسابعة قفلت القلب: كل هذا أنتِ يا عذاري.'];
 let pts=[],sn=0;
 $('sk').addEventListener('pointerdown',e=>{if(sn>=7)return;const r=$('sk').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;pts.push([x,y]);const s=document.createElement('span');s.textContent='✦';s.style.left=x+'px';s.style.top=y+'px';$('sk').appendChild(s);
   const p=pts.map(q=>q.join(',')).join(' ');$('sv').innerHTML=sn===6?`<polygon points="${p}"/>`:`<polyline points="${p}"/>`;
@@ -584,12 +600,12 @@ function qd(e){if(qc>=QT.length-1)return;e.preventDefault();qc++;qn.textContent=
 qn.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&qd(e));qn.addEventListener('pointerdown',qd);
 [qy,qn].forEach(b=>b.onclick=e=>{$('qr').textContent=qc>=QT.length-1?'عرفت إنك بتستسلمين. وأنا مستسلم لك من زمان 🤎':'عرفت إن هذا جوابك. وأنا أكثر 🤎';burst(e.clientX,e.clientY,12);qn.classList.add('hid');if(!qs){qs=1;tgText('🥰 عذاري جاوبت على "تحبيني؟" بنعم'+(qc?' (بعد ما حاولت تهرب من زر لا '+qc+' مرات 😂)':''))}});
 // pages
-const PG=[['home','الرئيسية'],['play','ألعاب'],['gifts','هدايا'],['us','ذكرياتنا'],['movie','سينما'],['magic','سحر'],['you','لك'],['shop','المتجر']],nt=$('nt');
+const PG=[['home','الرئيسية'],['us','ذكرياتنا'],['gifts','هدايا'],['movie','سينما'],['play','ألعاب'],['magic','سحر'],['you','كلميني'],['shop','المتجر']],nt=$('nt');
 PG.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=n;nt.appendChild(b)});
 function gP(k){document.querySelectorAll('[data-pg]').forEach(e=>e.classList.toggle('hid',e.dataset.pg!==k));nt.querySelectorAll('button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);if(on)b.scrollIntoView({inline:'center',block:'nearest'})});scrollTo({top:0})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go],#nt button');t&&gP(t.dataset.go||t.dataset.k)});gP('home');
 // shop
-const PRD=[['🤍','عناق ما ينتهي','نسخة طويلة، تكفي لين تعبين'],['🌙','مكالمة قبل النوم','تشتغل حتى لو كنت نعسان'],['🍫','شكولاتة بدون سبب','توصل لك في أي وقت'],['🎬','سهرة فيلم','أنتِ تختارين وأنا ما أشتكي'],['🛡','حماية من الزعل','ضمان مدى الحياة']],CT=new Set(),shg=$('shg');
+const PRD=[['🤍','عناق ما ينتهي','نسخة طويلة، تكفي لين تشبعين'],['🌙','مكالمة قبل النوم','تشتغل حتى لو كنت نعسان'],['🍫','شكولاتة بدون سبب','توصل لك في أي وقت'],['🎬','سهرة فيلم','أنتِ تختارين وأنا ما أشتكي'],['🛡','حماية من الزعل','ضمان مدى الحياة']],CT=new Set(),shg=$('shg');
 PRD.forEach(([e,n,d],i)=>{const r=document.createElement('div');r.className='pd';r.innerHTML=`<span style="font-size:2.2rem">${e}</span><div style="flex:1"><div class="d" style="font-size:1.3rem">${n}</div><small style="opacity:.75">${d}</small></div><button class="pill" type="button">أضيفي</button>`;
   r.querySelector('button').onclick=ev=>{const b=ev.currentTarget;CT.has(i)?CT.delete(i):CT.add(i);b.textContent=CT.has(i)?'✓ بالسلة':'أضيفي';b.classList.toggle('gh',CT.has(i));$('cart').textContent='🛍 '+CT.size;if(CT.has(i))burst(ev.clientX,ev.clientY,3)};shg.appendChild(r)});
 $('co').onclick=e=>{const m=$('cm');if(!CT.size){m.textContent='السلة فاضية. اختاري شي أول.';return}m.textContent='تم الطلب ('+CT.size+' منتج). المبلغ: ابتسامة وحدة. التوصيل: فوري من محمد 🤎';burst(e.clientX,e.clientY,14);CT.clear();$('cart').textContent='🛍 0';shg.querySelectorAll('.pill').forEach(b=>{b.textContent='أضيفي';b.classList.remove('gh')})};
@@ -632,7 +648,7 @@ $('ws').onclick=async()=>{const t=$('wt').value.trim(),m=$('wm'),b=$('ws');if(!t
 // miss you
 {let n=0,last=0;try{n=+localStorage.getItem('adh_miss')||0}catch(e){}
 const cnt=k=>k===1?'مرة وحدة':k===2?'مرتين':k<=10?k+' مرات':k+' مرة';
-const R=['وصلتني 🤎','حسيت فيك… وأنا أكثر','قلبي سمعك','تعالي لي بالبال قبل لا تضغطين'];
+const R=['وصلتني 🤎','حسيت فيك… وأنا أكثر','قلبي سمعك','وأنا بعد مشتاق لك'];
 const show=()=>{$('missN').textContent=n?'اشتقتي لي '+cnt(n)+'، وكل مرة وصلتني.':''};show();
 $('missBtn').onclick=e=>{burst(e.clientX,e.clientY,9);const now=Date.now();if(now-last<2500)return;last=now;n++;try{localStorage.setItem('adh_miss',n)}catch(x){}
   $('missN').textContent=R[n%R.length];setTimeout(show,2600);tgText('🤍 عذاري تقول: اشتقت لك (المرة '+n+')')}}
@@ -680,6 +696,19 @@ $('phS').onclick=async e=>{const m=$('phM'),b=$('phS');if(!file)return;
   const f=new FormData();f.append('chat_id',TG_CHAT);f.append('photo',data,nm);const c=$('phC').value.trim();f.append('caption','📷 صورة من عذاري'+(c?'\n'+c:''));
   const ok=await tg('sendPhoto',f);b.disabled=false;
   if(ok){m.textContent='وصلتني صورتك 🤎';file=null;$('phI').value='';$('phV').classList.add('hid');$('phC2').classList.add('hid');$('phC').value='';burst(e.clientX,e.clientY,12)}else m.textContent='ما وصلت، جربي صورة ثانية أو بعد شوي 🤍'}}
+// wish list
+{const CATS=[['🎁','هدية'],['🍽','أكلة'],['📍','مكان'],['✨','شي ثاني']];let cat=0,L=[],busy=false;
+try{L=JSON.parse(localStorage.getItem('adh_wish')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('adh_wish',JSON.stringify(L))}catch(e){}};
+CATS.forEach(([e,n],i)=>{const b=document.createElement('button');b.type='button';b.textContent=e+' '+n;b.classList.toggle('on',i===0);b.onclick=()=>{cat=i;$('wlC').querySelectorAll('button').forEach((x,k)=>x.classList.toggle('on',k===i))};$('wlC').appendChild(b)});
+const draw=()=>{const ul=$('wlL');ul.innerHTML='';L.forEach((w,i)=>{const li=document.createElement('li'),sp=document.createElement('span'),x=document.createElement('button');sp.textContent=w.c+' '+w.t;x.type='button';x.textContent='✕';x.setAttribute('aria-label','احذفي');x.onclick=()=>{L.splice(i,1);save();draw()};li.append(sp,x);ul.appendChild(li)})};
+async function flush(){if(busy||!tgOn())return true;busy=true;let all=true;for(const w of L){if(w.s)continue;const ok=await tgText('🎁 أمنية جديدة من عذاري\n\n'+w.c+' '+w.t);if(ok)w.s=1;else all=false}save();busy=false;return all}
+$('wlA').onclick=async e=>{const t=$('wlI').value.trim(),m=$('wlM');if(!t){m.textContent='اكتبي أمنيتك أول 🤍';return}
+  L.push({c:CATS[cat][0]+' '+CATS[cat][1]+':',t,s:0});$('wlI').value='';save();draw();burst(e.clientX,e.clientY,8);
+  if(!tgOn()){m.textContent='انحفظت في قائمتك 🤍';return}
+  m.textContent='جاري الإرسال…';const ok=await flush();m.textContent=ok?'وصلتني أمنيتك، وبحطها في بالي 🤎':'انحفظت، بس ما وصلتني. بنحاول ثاني بعد شوي 🤍'};
+$('wlI').addEventListener('keydown',e=>{if(e.key==='Enter')$('wlA').click()});
+draw();setTimeout(flush,1500)}
 // fireworks
 const wc=$('wc'),wx=wc.getContext('2d');let wW=0,wH=0,WR=[],WP=[],wa=0,wN=null,ac2;
 const wz=()=>{wW=wc.width=wc.clientWidth;wH=wc.height=wc.clientHeight;wN=null};
