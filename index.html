@@ -147,15 +147,10 @@ footer{padding:40px 24px 70px;text-align:center;color:var(--rose);opacity:.85;po
 #nt::-webkit-scrollbar{display:none}
 #nt button{flex:none;border:0;background:none;padding:.35rem .85rem;border-radius:99px;font-size:.88rem;color:var(--blush);opacity:.75}
 #nt button.on{background:var(--rose);color:var(--cocoa);opacity:1;font-weight:600}
-#cart{flex:none;border:1px solid rgba(248,215,223,.3);background:none;border-radius:99px;padding:.3rem .8rem;font-size:.88rem}
 #cats{padding-block:40px}
 .cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem}
 .ct{display:grid;gap:.3rem;justify-items:center;padding:1.2rem .6rem;border-radius:20px;border:1px solid rgba(248,215,223,.25);background:rgba(255,241,244,.06);font:700 1.2rem 'Aref Ruqaa',serif}
 .ct span{font-size:2rem}
-#shp{background:linear-gradient(180deg,var(--cocoa),var(--mocha));text-align:center}
-.pd{display:flex;align-items:center;gap:1rem;text-align:start;padding:1rem;margin-top:.8rem;border-radius:20px;border:1px solid rgba(248,215,223,.22);background:rgba(255,241,244,.05)}
-.pd .pill{margin:0;padding:.5rem 1rem;font-size:.85rem;flex:none}
-#cm{min-height:4em;margin-top:1rem;font-size:1.3rem;color:var(--blush)}
 #ttt,#mem,#cdn,#mood,#wr{text-align:center}
 #mem{background:linear-gradient(180deg,var(--cocoa),var(--mocha))}
 #cdn{background:radial-gradient(70% 50% at 50% 40%,#5b2340,var(--cocoa) 80%)}
@@ -190,7 +185,7 @@ footer{padding:40px 24px 70px;text-align:center;color:var(--rose);opacity:.85;po
 .pill:disabled{opacity:.55}
 #vrM,#phM,#missN{min-height:3em;margin-top:.8rem;color:var(--rose);font-size:1.25rem}
 #phV{display:block;max-width:100%;max-height:280px;margin:1rem auto 0;border-radius:20px;border:1px solid rgba(248,215,223,.3)}
-#phC,#wlI{width:100%;margin-top:1rem;border-radius:99px;border:1.5px solid var(--rose);background:rgba(255,241,244,.06);color:var(--petal);padding:.8rem 1.2rem;font:inherit}
+#phC,#wlI,#ftI{width:100%;margin-top:1rem;border-radius:99px;border:1.5px solid var(--rose);background:rgba(255,241,244,.06);color:var(--petal);padding:.8rem 1.2rem;font:inherit}
 #wish{text-align:center;background:linear-gradient(180deg,var(--cocoa),var(--mocha))}
 #wlL{list-style:none;padding:0;margin:1.2rem 0 0;text-align:start}
 #wlL li{display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;margin-top:.6rem;border-radius:18px;border:1px solid rgba(248,215,223,.22);background:rgba(255,241,244,.05)}
@@ -198,6 +193,16 @@ footer{padding:40px 24px 70px;text-align:center;color:var(--rose);opacity:.85;po
 #wlL li button{border:0;background:none;color:var(--rose);font-size:1.1rem;padding:.2rem .5rem}
 #wlM{min-height:3em;margin-top:.8rem;color:var(--rose);font-size:1.25rem}
 .mo button.on{background:var(--rose);color:var(--cocoa)}
+#first{text-align:center;background:linear-gradient(180deg,var(--mocha),var(--cocoa))}
+#ftN{min-height:1.8em;margin-top:1rem;color:var(--blush);font-size:1.2rem}
+#ftL{list-style:none;padding:0;margin:.4rem 0 0;text-align:start}
+#ftL li{display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem;margin-top:.6rem;border-radius:18px;border:1px solid rgba(248,215,223,.22);background:rgba(255,241,244,.05)}
+#ftL li span{flex:1}
+#ftL li.done span{text-decoration:line-through;opacity:.55}
+#ftL li button{border:0;background:none;color:var(--rose);font-size:1.15rem;padding:.2rem .55rem}
+#ftL li button.ok{border:1.5px solid var(--rose);border-radius:50%;width:2rem;height:2rem;padding:0;line-height:1}
+#ftL li.done button.ok{background:var(--rose);color:var(--cocoa)}
+#ftM{min-height:3em;margin-top:.8rem;color:var(--rose);font-size:1.25rem}
 </style>
 </head>
 <body>
@@ -216,7 +221,7 @@ footer{padding:40px 24px 70px;text-align:center;color:var(--rose);opacity:.85;po
   <div id="pr"><i id="pf"></i></div>
 </div>
 
-<nav id="nv" class="hid"><b>عذاري</b><div id="nt"></div><button id="cart" type="button" data-go="shop">🛍 0</button></nav>
+<nav id="nv" class="hid"><b>عذاري</b><div id="nt"></div></nav>
 
 <main id="app" class="hid">
   <header class="hero" data-pg="home">
@@ -233,7 +238,7 @@ footer{padding:40px 24px 70px;text-align:center;color:var(--rose);opacity:.85;po
     <button class="ct" data-go="play" type="button"><span>🎮</span>ألعاب</button>
     <button class="ct" data-go="magic" type="button"><span>🎆</span>سحر</button>
     <button class="ct" data-go="you" type="button"><span>💌</span>كلميني</button>
-    <button class="ct" data-go="shop" type="button"><span>🛍</span>المتجر</button>
+    <button class="ct" data-go="first" type="button"><span>📝</span>أول مرة</button>
   </div></div></section>
 
   <section id="letters" data-pg="home"><div class="in">
@@ -398,12 +403,14 @@ footer{padding:40px 24px 70px;text-align:center;color:var(--rose);opacity:.85;po
     <div id="fvm" class="d"></div>
   </div></section>
 
-  <section id="shp" data-pg="shop"><div class="in">
-    <h3 class="d">متجر عذاري</h3>
-    <p>كل شي هنا مجاني لك. الدفع عند الاستلام: ابتسامة.</p>
-    <div id="shg"></div>
-    <button id="co" class="pill" type="button">إتمام الطلب</button>
-    <div id="cm" class="d"></div>
+  <section id="first" data-pg="first"><div class="in">
+    <h3 class="d">أول مرة</h3>
+    <p>اكتبي كل شي تبين نسويه مع بعض لأول مرة، صغير أو كبير. وكل ما تحقق شي، اضغطي ✓ عشان ينشطب.</p>
+    <input id="ftI" type="text" maxlength="140" placeholder="مثلاً: أول مرة نشوف البحر مع بعض…" aria-label="أول مرة">
+    <button id="ftA" class="pill" type="button">أضيفي للقائمة</button>
+    <div id="ftN" class="d"></div>
+    <ul id="ftL"></ul>
+    <div id="ftM" class="d"></div>
   </div></section>
 
   <footer class="d">كُتبت بكل حب، من محمد لعذاري 🤎</footer>
@@ -600,15 +607,10 @@ function qd(e){if(qc>=QT.length-1)return;e.preventDefault();qc++;qn.textContent=
 qn.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&qd(e));qn.addEventListener('pointerdown',qd);
 [qy,qn].forEach(b=>b.onclick=e=>{$('qr').textContent=qc>=QT.length-1?'عرفت إنك بتستسلمين. وأنا مستسلم لك من زمان 🤎':'عرفت إن هذا جوابك. وأنا أكثر 🤎';burst(e.clientX,e.clientY,12);qn.classList.add('hid');if(!qs){qs=1;tgText('🥰 عذاري جاوبت على "تحبيني؟" بنعم'+(qc?' (بعد ما حاولت تهرب من زر لا '+qc+' مرات 😂)':''))}});
 // pages
-const PG=[['home','الرئيسية'],['us','ذكرياتنا'],['gifts','هدايا'],['movie','سينما'],['play','ألعاب'],['magic','سحر'],['you','كلميني'],['shop','المتجر']],nt=$('nt');
+const PG=[['home','الرئيسية'],['us','ذكرياتنا'],['gifts','هدايا'],['movie','سينما'],['play','ألعاب'],['magic','سحر'],['you','كلميني'],['first','أول مرة']],nt=$('nt');
 PG.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=n;nt.appendChild(b)});
 function gP(k){document.querySelectorAll('[data-pg]').forEach(e=>e.classList.toggle('hid',e.dataset.pg!==k));nt.querySelectorAll('button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);if(on)b.scrollIntoView({inline:'center',block:'nearest'})});scrollTo({top:0})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go],#nt button');t&&gP(t.dataset.go||t.dataset.k)});gP('home');
-// shop
-const PRD=[['🤍','عناق ما ينتهي','نسخة طويلة، تكفي لين تشبعين'],['🌙','مكالمة قبل النوم','تشتغل حتى لو كنت نعسان'],['🍫','شكولاتة بدون سبب','توصل لك في أي وقت'],['🎬','سهرة فيلم','أنتِ تختارين وأنا ما أشتكي'],['🛡','حماية من الزعل','ضمان مدى الحياة']],CT=new Set(),shg=$('shg');
-PRD.forEach(([e,n,d],i)=>{const r=document.createElement('div');r.className='pd';r.innerHTML=`<span style="font-size:2.2rem">${e}</span><div style="flex:1"><div class="d" style="font-size:1.3rem">${n}</div><small style="opacity:.75">${d}</small></div><button class="pill" type="button">أضيفي</button>`;
-  r.querySelector('button').onclick=ev=>{const b=ev.currentTarget;CT.has(i)?CT.delete(i):CT.add(i);b.textContent=CT.has(i)?'✓ بالسلة':'أضيفي';b.classList.toggle('gh',CT.has(i));$('cart').textContent='🛍 '+CT.size;if(CT.has(i))burst(ev.clientX,ev.clientY,3)};shg.appendChild(r)});
-$('co').onclick=e=>{const m=$('cm');if(!CT.size){m.textContent='السلة فاضية. اختاري شي أول.';return}m.textContent='تم الطلب ('+CT.size+' منتج). المبلغ: ابتسامة وحدة. التوصيل: فوري من محمد 🤎';burst(e.clientX,e.clientY,14);CT.clear();$('cart').textContent='🛍 0';shg.querySelectorAll('.pill').forEach(b=>{b.textContent='أضيفي';b.classList.remove('gh')})};
 // countdown
 function cdT(){const n=new Date(),tdy=n.getMonth()===7&&n.getDate()===8;let b=new Date(n.getFullYear(),7,8);if(!tdy&&b<n)b=new Date(n.getFullYear()+1,7,8);const m=b-n;
   $('cdd').textContent=tdy?'اليوم!':Math.floor(m/864e5);$('cdt').textContent=tdy?'كل عام وأنتِ عمري 🎂':[Math.floor(m/36e5)%24,Math.floor(m/6e4)%60,Math.floor(m/1e3)%60].map(v=>String(v).padStart(2,'0')).join(':');$('cda').textContent='ويصير عمرك '+(b.getFullYear()-2007)}
@@ -709,6 +711,28 @@ $('wlA').onclick=async e=>{const t=$('wlI').value.trim(),m=$('wlM');if(!t){m.tex
   m.textContent='جاري الإرسال…';const ok=await flush();m.textContent=ok?'وصلتني أمنيتك، وبحطها في بالي 🤎':'انحفظت، بس ما وصلتني. بنحاول ثاني بعد شوي 🤍'};
 $('wlI').addEventListener('keydown',e=>{if(e.key==='Enter')$('wlA').click()});
 draw();setTimeout(flush,1500)}
+// first times
+{let L=[],busy=false;try{L=JSON.parse(localStorage.getItem('adh_first')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('adh_first',JSON.stringify(L))}catch(e){}};
+const draw=()=>{const ul=$('ftL');ul.innerHTML='';
+  L.forEach((w,i)=>{const li=document.createElement('li'),ok=document.createElement('button'),sp=document.createElement('span'),x=document.createElement('button');
+    li.classList.toggle('done',!!w.d);ok.type='button';ok.className='ok';ok.textContent='✓';ok.setAttribute('aria-label','تحققت');
+    sp.textContent=w.t;x.type='button';x.textContent='✕';x.setAttribute('aria-label','احذفي');
+    ok.onclick=e=>{w.d=w.d?0:1;if(w.d){w.ds=0;burst(e.clientX,e.clientY,10)}save();draw();if(w.d)flush()};
+    x.onclick=()=>{L.splice(i,1);save();draw()};
+    li.append(ok,sp,x);ul.appendChild(li)});
+  const d=L.filter(w=>w.d).length;$('ftN').textContent=L.length?'تحققت '+d+' من '+L.length:''};
+async function flush(){if(busy||!tgOn())return true;busy=true;let all=true;
+  for(const w of L){
+    if(!w.s){const ok=await tgText('📝 أول مرة جديدة من عذاري\n\n'+w.t);if(ok)w.s=1;else all=false}
+    if(w.d&&!w.ds){const ok=await tgText('🎉 عذاري شطبت من قائمة أول مرة:\n\n'+w.t);if(ok)w.ds=1;else all=false}}
+  save();busy=false;return all}
+$('ftA').onclick=async e=>{const t=$('ftI').value.trim(),m=$('ftM');if(!t){m.textContent='اكتبي شي أول 🤍';return}
+  L.push({t,s:0,d:0,ds:0});$('ftI').value='';save();draw();burst(e.clientX,e.clientY,8);
+  if(!tgOn()){m.textContent='انحفظت في قائمتك 🤍';return}
+  m.textContent='جاري الإرسال…';const ok=await flush();m.textContent=ok?'وصلتني، وأنا ما أنسى 🤎':'انحفظت، بس ما وصلتني. بنحاول ثاني بعد شوي 🤍'};
+$('ftI').addEventListener('keydown',e=>{if(e.key==='Enter')$('ftA').click()});
+draw();setTimeout(flush,1800)}
 // fireworks
 const wc=$('wc'),wx=wc.getContext('2d');let wW=0,wH=0,WR=[],WP=[],wa=0,wN=null,ac2;
 const wz=()=>{wW=wc.width=wc.clientWidth;wH=wc.height=wc.clientHeight;wN=null};
